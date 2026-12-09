@@ -35,9 +35,9 @@ const die = (code, message, exit = 1) => { out({ ok: false, error: code, message
 const sessionPath = () => opt('session') || process.env.ETZIONIK_SESSION || die('no_session_file', 'Pass --session /private/path/etzionik.session.json');
 function readSession() {
   const p = sessionPath();
-  if (!existsSync(p)) die('not_connected', 'No saved connection. Ask the student to log in on the login page and send the code.', 2);
+  if (!existsSync(p)) die('not_connected', 'No saved connection. Log in as the guide says (vault login, or the login page by hand).', 2);
   const s = JSON.parse(readFileSync(p, 'utf8'));
-  if (!s.token || !s.expires || s.expires < Date.now() + 30_000) die('session_expired', 'The 3-hour Mashov session ended. Ask the student to log in again on the login page.', 2);
+  if (!s.token || !s.expires || s.expires < Date.now() + 30_000) die('session_expired', 'The 3-hour Mashov session ended. Log in again as the guide says.', 2);
   return s;
 }
 function decodeCode(code) {
@@ -65,7 +65,7 @@ async function api(route, query = '') {
       const probe = await fetch(`${API}/timetable`, { headers: { Authorization: `Bearer ${s.token}` } }).catch(() => null);
       if (probe?.ok) die('unavailable', `Mashov does not offer "${route}" for this student.`);
     }
-    die('session_expired', 'The Mashov session ended. Ask the student to log in again on the login page.', 2);
+    die('session_expired', 'The Mashov session ended. Log in again as the guide says.', 2);
   }
   if (!r.ok || !j || j.ok === false) die(j?.error?.code || `http_${r.status}`, j?.error?.message || `Server error ${r.status}`);
   return j.data;

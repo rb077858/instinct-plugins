@@ -42,11 +42,12 @@
       "requires": [
         "can run Node 18 or newer",
         "can keep one small private file per student",
-        "can open a web page and take a screenshot (optional, for image cards)",
-        "student logs in to Mashov themselves on a web page"
+        "saved-credentials vault and a background browser (or the student logs in on a web page by hand)",
+        "can open a web page and take a screenshot (optional, for image cards)"
       ],
       "touches": [
-        "the student's Mashov data (read on request only, 3-hour session)"
+        "the student's Mashov data (read on request only)",
+        "the student's saved Mashov login, used only to log in when they ask something"
       ]
     },
     {

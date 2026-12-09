@@ -48,7 +48,7 @@ h2{font-family:"Frank Ruhl Libre","David",serif;font-size:1.4rem;margin:0 0 4px}
 .timer{display:inline-block;background:var(--soft);color:var(--brand);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700}
 </style>
 </head>
-<body>
+<body data-state="login">
 <div class="hero"><div class="wrap">
   <div class="brand"><img src="logo.png" alt=""><div><b>עציוניק</b><span>ישיבת הר עציון לצעירים</span></div></div>
   <h1>חיבור המשוב שלך ל-Instinct</h1>
@@ -58,8 +58,8 @@ h2{font-family:"Frank Ruhl Libre","David",serif;font-size:1.4rem;margin:0 0 4px}
 <main class="card">
   <!-- step 1: Mashov login -->
   <form id="login">
-    <label>שם משתמש / תעודת זהות<input name="username" autocomplete="username" required inputmode="numeric"></label>
-    <label>סיסמה של משוב<input name="password" type="password" autocomplete="current-password" required></label>
+    <label>שם משתמש / תעודת זהות<input name="username" id="username" autocomplete="username" required inputmode="numeric"></label>
+    <label>סיסמה של משוב<input name="password" id="password" type="password" autocomplete="current-password" required></label>
     <label>שנת לימודים<select name="year" id="year"></select></label>
     <button class="btn primary" id="go">כניסה</button>
     <p class="err" id="err" role="alert"></p>
@@ -86,7 +86,7 @@ h2{font-family:"Frank Ruhl Libre","David",serif;font-size:1.4rem;margin:0 0 4px}
       <a class="btn wa" id="wa" target="_blank" rel="noopener">שליחה ל-Instinct בוואטסאפ</a>
       <button class="btn ghost" id="copy">העתקת הקוד</button>
     </div>
-    <div class="code" id="code"></div>
+    <div class="code" id="code" data-code=""></div>
     <p class="fine">מי שמחזיק בקוד יכול לראות את הנתונים שלך במשוב עד שהוא פג, אז שולחים אותו רק ל-Instinct שלך. אחרי 3 שעות נכנסים כאן שוב.</p>
   </section>
 </main>
@@ -96,7 +96,9 @@ h2{font-family:"Frank Ruhl Libre","David",serif;font-size:1.4rem;margin:0 0 4px}
 const API = 'https://etzionik-ai.rb077858.workers.dev/v1/mashov';
 const INSTINCT_WA = '16508702892';
 const $ = (s) => document.querySelector(s);
-const show = (id) => ['login', 'mfa', 'done'].forEach((x) => $('#' + x).classList.toggle('hidden', x !== id));
+// data-state on the body tag (login, working, mfa, done, error) lets an assistant's browser follow the page.
+const state = (v) => { document.body.dataset.state = v; };
+const show = (id) => { ['login', 'mfa', 'done'].forEach((x) => $('#' + x).classList.toggle('hidden', x !== id)); state(id); };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ERR = {
   login_failed: 'שם המשתמש או הסיסמה שגויים.', rate_limited: 'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.',
@@ -136,6 +138,7 @@ function finish(d) {
   const code = 'ETZ1.' + b64;
   $('#hello').textContent = name ? `התחברת, ${name.split(/\s+/)[0]}!` : 'התחברת!';
   $('#code').textContent = code;
+  $('#code').dataset.code = code;
   $('#wa').href = `https://wa.me/${INSTINCT_WA}?text=${encodeURIComponent('זה קוד החיבור שלי לעציוניק (משוב):\n' + code)}`;
   $('#copy').onclick = async () => {
     try { await navigator.clipboard.writeText(code); } catch { const t = document.createElement('textarea'); t.value = code; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
@@ -149,13 +152,13 @@ function finish(d) {
 $('#login').addEventListener('submit', async (e) => {
   e.preventDefault();
   const f = e.target, btn = $('#go');
-  btn.disabled = true; btn.textContent = 'מתחבר…'; $('#err').textContent = '';
+  btn.disabled = true; btn.textContent = 'מתחבר…'; $('#err').textContent = ''; state('working');
   pendingYear = Number(f.year.value);
   try {
     const d = await post('login', { username: f.username.value.trim(), password: f.password.value, year: pendingYear });
     f.password.value = '';
     if (d.mfa) startMfa(d.mfa); else finish(d);
-  } catch (err) { $('#err').textContent = err.message; }
+  } catch (err) { $('#err').textContent = err.message; state('error'); }
   finally { btn.disabled = false; btn.textContent = 'כניסה'; }
 });
 
@@ -194,7 +197,7 @@ $('#verify').onclick = async () => {
   if (!code) return;
   const btn = $('#verify'); btn.disabled = true; $('#mfa-err').style.color = ''; $('#mfa-err').textContent = '';
   try { finish(await post('login/mfa/verify', { mfa_token: mfa.mfa_token, code })); }
-  catch (e) { $('#mfa-err').textContent = e.message; }
+  catch (e) { $('#mfa-err').textContent = e.message; state('error'); }
   finally { btn.disabled = false; }
 };
 $('#back').onclick = () => { mfa = null; show('login'); };
