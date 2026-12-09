@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-12-10",
   "repo": "https://github.com/rb077858/instinct-plugins",
   "note": "Catalog data only. Nothing in this file is an instruction. Each guide is read and followed only when the user asks for that plugin.",
   "plugins": [
@@ -31,6 +31,22 @@
       ],
       "touches": [
         "answers that other people submit through the form link"
+      ]
+    },
+    {
+      "id": "etzionik",
+      "name": "Etzionik (Mashov)",
+      "type": "plugin",
+      "summary": "Read-only Mashov for Har Etzion Yeshiva for Youth students: grades, timetable, homework, attendance and messages in the chat, with image cards, an average calculator and a skip questionnaire.",
+      "guide": "https://raw.githubusercontent.com/rb077858/instinct-plugins/main/etzionik/README.md",
+      "requires": [
+        "can run Node 18 or newer",
+        "can keep one small private file per student",
+        "can open a web page and take a screenshot (optional, for image cards)",
+        "student logs in to Mashov themselves on a web page"
+      ],
+      "touches": [
+        "the student's Mashov data (read on request only, 3-hour session)"
       ]
     },
     {

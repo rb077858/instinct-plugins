@@ -10,6 +10,7 @@ Each plugin lives in its own folder, with a README.md that holds the full instru
 | --- | --- | --- |
 | whatsapp | Links a user's WhatsApp with a phone-number code and reads chats on request | [whatsapp/README.md](whatsapp/README.md) |
 | form-creator | Make a form by chatting, share a link, read the answers in the chat | [form-creator/README.md](form-creator/README.md) |
+| etzionik | Mashov for Har Etzion Yeshiva for Youth students: grades, timetable, homework and attendance in the chat, with image cards | [etzionik/README.md](etzionik/README.md) |
 
 ## Browse the catalog
 

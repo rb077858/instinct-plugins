@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>עציוניק</title>
+<style>
+:root{--ink:#17203f;--ink2:#47506e;--mute:#7a8299;--line:#e1e7f0;--bg:#eef3f9;--card:#fff;--brand:#24337f;--sky:#3d9bd6;--soft:#e7ecf8;--skys:#e3f1fb;--good:#1f7a55;--goods:#e1f2ea;--mid:#a8690f;--mids:#f9eedb;--bad:#b8323a;--bads:#f9e2e3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Assistant","Heebo","Segoe UI",system-ui,Arial,sans-serif;display:flex;justify-content:center;padding:18px}
+#card{width:440px;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 20px 44px -26px rgba(23,32,63,.5)}
+#card.wide{width:760px}
+.head{background:linear-gradient(125deg,#1c2a6b,#24337f 50%,#2f6fb4);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden}
+.head::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 6% 150%,rgba(61,155,214,.55),transparent 50%);pointer-events:none}
+.head>*{position:relative;z-index:1}
+.head img{width:44px;height:44px;border-radius:50%;background:#fff;padding:2px;flex:none}
+.head h1{margin:0;font-family:"Frank Ruhl Libre","David",serif;font-size:1.35rem;line-height:1.2}
+.head p{margin:0;font-size:.82rem;opacity:.85}
+.head .big{margin-inline-start:auto;text-align:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:6px 12px}
+.head .big b{display:block;font-family:"Frank Ruhl Libre","David",serif;font-size:1.6rem;line-height:1}
+.head .big small{font-size:.7rem;opacity:.85}
+.body{padding:16px 18px 18px}
+.foot{display:flex;justify-content:space-between;color:var(--mute);font-size:.72rem;padding:0 18px 14px}
+h2{font-size:.82rem;color:var(--mute);margin:14px 0 8px;font-weight:800}
+h2:first-child{margin-top:0}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.n{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;font-family:"Frank Ruhl Libre","David",serif;font-weight:800;color:var(--brand);background:var(--soft)}
+.row.now{background:var(--skys);border-radius:12px;padding:9px 8px;border:0}
+.row.now .n{background:var(--brand);color:#fff}
+.grow{flex:1;min-width:0}
+.grow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grow small{color:var(--mute);font-size:.8rem}
+.time{color:var(--mute);font-size:.8rem;direction:ltr;white-space:nowrap}
+.tag{font-size:.72rem;font-weight:800;border-radius:99px;padding:2px 9px}
+.t-good{color:var(--good);background:var(--goods)}.t-sky{color:var(--brand);background:var(--skys)}.t-mid{color:var(--mid);background:var(--mids)}.t-bad{color:var(--bad);background:var(--bads)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;width:90px;flex:none}
+.bar i{display:block;height:100%;border-radius:4px}
+.avg{font-family:"Frank Ruhl Libre","David",serif;font-weight:800;font-size:1.15rem;width:44px;text-align:center}
+.pills{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
+.pill{font-size:.7rem;font-weight:800;border-radius:6px;padding:0 5px}
+.week{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:6px}
+.wd{background:#f7f9fc;border-radius:12px;padding:8px;border:1px solid var(--line)}
+.wd.today{border-color:var(--brand);background:var(--soft)}
+.wd h3{margin:0 0 6px;font-size:.85rem;text-align:center;color:var(--brand)}
+.slot{background:#fff;border-radius:8px;padding:5px 6px;margin-bottom:4px;border-inline-start:3px solid var(--c,var(--sky));font-size:.78rem;line-height:1.3}
+.slot b{display:block}
+.slot small{color:var(--mute);font-size:.68rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#f7f9fc;border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-family:"Frank Ruhl Libre","David",serif;font-size:1.6rem;line-height:1.1}
+.stat small{color:var(--ink2);font-size:.75rem}
+.hw{padding:9px 0;border-bottom:1px solid var(--line)}
+.hw:last-child{border-bottom:0}
+.hw b{font-size:.9rem}
+.hw span{color:var(--mute);font-size:.75rem;margin-inline-start:6px}
+.hw p{margin:2px 0 0;color:var(--ink2);font-size:.85rem;white-space:pre-wrap}
+.gauge{width:240px;margin:0 auto;display:block}
+.verdict{text-align:center}
+.verdict h3{font-family:"Frank Ruhl Libre","David",serif;font-size:1.5rem;margin:6px 0 4px}
+.verdict p{color:var(--ink2);margin:0 auto;max-width:360px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.fact{background:#f7f9fc;border-radius:12px;padding:9px 10px;text-align:start}
+.fact b{font-family:"Frank Ruhl Libre","David",serif;font-size:1.4rem;line-height:1}
+.fact small{display:block;color:var(--ink2);font-size:.75rem}
+.needbox{display:flex;align-items:center;gap:14px;border-radius:16px;padding:14px;border:1.5px solid var(--line)}
+.needbox .nb{width:84px;height:84px;flex:none;border-radius:20px;background:#fff;display:grid;place-content:center;text-align:center;border:1px solid var(--line)}
+.needbox .nb small{font-size:.68rem;color:var(--mute);font-weight:800}
+.needbox .nb b{font-family:"Frank Ruhl Libre","David",serif;font-size:2rem;line-height:1.05;direction:ltr}
+.err{padding:40px 20px;text-align:center;color:var(--bad)}
+</style>
+</head>
+<body>
+<div id="card"><div class="err">טוען…</div></div>
+<script>
+'use strict';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tone = (v) => v == null ? 't-sky' : v >= 90 ? 't-good' : v >= 75 ? 't-sky' : v >= 55 ? 't-mid' : 't-bad';
+const toneColor = { 't-good': '#1f7a55', 't-sky': '#3d9bd6', 't-mid': '#a8690f', 't-bad': '#b8323a' };
+const PALETTE = ['#24337f', '#3d9bd6', '#2f8a6e', '#c0703a', '#7a5c8e', '#b8323a', '#2a7fa0', '#a8690f', '#5b6770', '#4c64c8'];
+const colorFor = (n) => { let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; };
+const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+const fmt = (d) => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric' }); };
+
+async function unpack(s) {
+  const bin = Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return JSON.parse(await new Response(stream).text());
+}
+const head = (title, sub, big) => `<div class="head"><img src="logo.png" alt=""><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${big ? `<div class="big"><b>${esc(big[0])}</b><small>${esc(big[1])}</small></div>` : ''}</div>`;
+
+const R = {
+  day(d) {
+    return head(`יום ${d.dayName}`, d.name ? `המערכת של ${d.name}` : 'המערכת שלי') + `<div class="body">${d.lessons.length ? d.lessons.map((l) => {
+      const now = d.now && l.start && l.end && d.now >= l.start && d.now < l.end;
+      return `<div class="row${now ? ' now' : ''}"><span class="n">${l.lesson}</span><div class="grow"><b>${esc(l.subject)}</b><small>${esc([l.teacher, l.room && 'חדר ' + l.room].filter(Boolean).join(' · '))}</small></div>${now ? '<span class="tag t-good">עכשיו</span>' : ''}<span class="time">${esc(l.start ? l.start + '–' + l.end : '')}</span></div>`;
+    }).join('') : '<p>אין שיעורים ביום הזה.</p>'}</div>`;
+  },
+  timetable(d) {
+    $('#card').classList.add('wide');
+    const days = d.days;
+    return head('מערכת שעות שבועית', d.name || '') + `<div class="body"><div class="week" style="--cols:${days.length}">${days.map((x) => `
+      <div class="wd${x.day === d.today ? ' today' : ''}"><h3>${esc(x.dayName)}</h3>${x.lessons.map((l) => `<div class="slot" style="--c:${colorFor(l.subject)}"><b>${l.lesson}. ${esc(l.subject)}</b><small>${esc(l.start || '')}</small></div>`).join('')}</div>`).join('')}</div></div>`;
+  },
+  grades(d) {
+    return head('הציונים שלי', d.name || '', d.overall != null ? [d.overall.toFixed(1), 'ממוצע כללי'] : null) + `<div class="body"><h2>ממוצע לפי מקצוע</h2>${d.subjects.map((s) => {
+      const t = tone(s.average);
+      return `<div class="row"><div class="grow"><b>${esc(s.subject)}</b><div class="pills">${(s.last || []).map((g) => `<span class="pill ${tone(g)}">${g}</span>`).join('')}</div></div><div class="bar"><i style="width:${s.average}%;background:${toneColor[t]}"></i></div><span class="avg" style="color:${toneColor[t]}">${Math.round(s.average)}</span></div>`;
+    }).join('')}</div>`;
+  },
+  homework(d) {
+    return head('שיעורי בית', d.name || '', [d.items.length, 'משימות']) + `<div class="body">${d.items.length ? d.items.map((h) => `<div class="hw"><b style="color:${colorFor(h.subject)}">${esc(h.subject)}</b><span>${esc(fmt(h.date))}</span><p>${esc(h.text)}</p></div>`).join('') : '<p>אין שיעורי בית. 🎉</p>'}</div>`;
+  },
+  attendance(d) {
+    const st = (s) => s === 'at_risk' ? '<span class="tag t-bad">בסיכון</span>' : s === 'watch' ? '<span class="tag t-mid">לשים לב</span>' : '<span class="tag t-good">תקין</span>';
+    return head('נוכחות', d.name || '') + `<div class="body"><div class="stats">
+      <div class="stat"><b style="color:var(--bad)">${d.total.absences}</b><small>חיסורים לא מוצדקים</small></div>
+      <div class="stat"><b>${d.total.justified}</b><small>חיסורים מוצדקים</small></div>
+      <div class="stat"><b style="color:var(--mid)">${d.total.late}</b><small>איחורים</small></div></div>
+      <h2>לפי מקצוע</h2>${d.rows.length ? d.rows.map((r) => `<div class="row"><div class="grow"><b>${esc(r.subject)}</b><small>${r.absences} חיסורים · ${r.late} איחורים</small></div>${st(r.status)}</div>`).join('') : '<p>אין חיסורים ואיחורים. כל הכבוד!</p>'}</div>`;
+  },
+  report(d) {
+    const sub = (s) => `<div class="row"><div class="grow"><b>${esc(s.subject)}</b></div><span class="avg" style="color:${toneColor[tone(s.average)]}">${Math.round(s.average)}</span></div>`;
+    return head('סיכום מצב', d.name || '', d.overall != null ? [d.overall.toFixed(1), 'ממוצע כללי'] : null) + `<div class="body">
+      <div class="stats"><div class="stat"><b style="color:var(--bad)">${d.attendance.absences}</b><small>חיסורים</small></div><div class="stat"><b style="color:var(--mid)">${d.attendance.late}</b><small>איחורים</small></div><div class="stat"><b style="color:var(--brand)">${d.homeworkThisWeek}</b><small>ש״ב השבוע</small></div></div>
+      <h2>הכי חזקים</h2>${d.best.map(sub).join('')}
+      <h2>כדאי לחזק</h2>${d.weakest.map(sub).join('')}
+      ${d.today.lessons.length ? `<h2>היום, יום ${esc(d.today.dayName)}</h2>${d.today.lessons.map((l) => `<div class="row"><span class="n">${l.lesson}</span><div class="grow"><b>${esc(l.subject)}</b></div><span class="time">${esc(l.start || '')}</span></div>`).join('')}` : ''}</div>`;
+  },
+  calc(d) {
+    const t = !d.possible ? 't-bad' : d.alreadyThere ? 't-good' : d.needed >= 95 ? 't-mid' : 't-sky';
+    const big = !d.possible ? '100+' : d.needed <= 0 ? '✓' : d.needed;
+    const line = !d.possible ? `כדי להגיע ל-${d.target} צריך ${d.needed}, וזה מעל 100.` : d.needed <= 0 ? `כבר הגעת ל-${d.target}.` : `צריך ${d.needed} ${d.testsLeft > 1 ? `בממוצע ב-${d.testsLeft} המבחנים הבאים` : 'במבחן הבא'} כדי להגיע ל-${d.target}.`;
+    return head(`מחשבון ממוצע · ${d.subject}`, d.name || '', [d.current.toFixed(1), 'הממוצע עכשיו']) + `<div class="body">
+      <div class="needbox ${t}"><div class="nb"><small>צריך לקבל</small><b style="color:${toneColor[t]}">${esc(big)}</b></div><p style="margin:0;color:var(--ink)">${esc(line)}</p></div>
+      ${d.whatIf ? `<h2>ומה אם אקבל ${d.whatIf.grade}?</h2><div class="row"><div class="grow"><b>הממוצע יהיה ${d.whatIf.newAverage}</b></div><span class="tag ${d.whatIf.change >= 0 ? 't-good' : 't-bad'}" dir="ltr">${d.whatIf.change >= 0 ? '+' : ''}${d.whatIf.change}</span></div>` : ''}
+      <h2>הציונים במקצוע</h2><div class="pills">${d.grades.map((g) => `<span class="pill ${tone(g)}" style="font-size:.85rem;padding:2px 8px">${g}</span>`).join('')}</div></div>`;
+  },
+  skip(d) {
+    const ang = -90 + d.score * 1.8, col = d.tone === 'bad' ? 'var(--bad)' : d.tone === 'mid' ? 'var(--mid)' : 'var(--good)';
+    return head('האם כדאי לי להבריז?', d.subject) + `<div class="body verdict">
+      <svg class="gauge" viewBox="0 0 200 118"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2e9e6e"/><stop offset=".5" stop-color="#e2a13a"/><stop offset="1" stop-color="#cf3f47"/></linearGradient></defs>
+        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="round"/>
+        <line x1="100" y1="100" x2="100" y2="34" stroke="#17203f" stroke-width="4" stroke-linecap="round" transform="rotate(${ang} 100 100)"/>
+        <circle cx="100" cy="100" r="9" fill="#17203f"/><circle cx="100" cy="100" r="3.5" fill="#fff"/></svg>
+      <span class="tag ${d.tone === 'bad' ? 't-bad' : d.tone === 'mid' ? 't-mid' : 't-good'}">${esc(d.level)}</span>
+      <h3 style="color:${col}">${esc(d.title)}</h3><p>${esc(d.text)}</p>
+      ${d.facts.length ? `<div class="facts">${d.facts.map((f) => `<div class="fact"><b>${esc(f.value)}</b><small>${esc(f.text)}</small></div>`).join('')}</div>` : ''}</div>`;
+  },
+};
+
+(async () => {
+  const hash = location.hash.slice(1);
+  try {
+    if (!hash) throw new Error('empty');
+    const d = await unpack(hash);
+    if (!R[d.type]) throw new Error('type');
+    document.title = 'עציוניק';
+    $('#card').innerHTML = R[d.type](d) + `<div class="foot"><span>עציוניק · הר עציון לצעירים</span><span>${esc(new Date().toLocaleDateString('he-IL'))}</span></div>`;
+  } catch {
+    $('#card').innerHTML = '<div class="err">הקישור לא שלם. בקשו מ-Instinct ליצור אותו שוב.</div>';
+  }
+})();
+</script>
+</body>
+</html>

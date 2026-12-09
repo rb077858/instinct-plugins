@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://etzionik-ai.rb077858.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24337f">
+<title>עציוניק · חיבור ל-Instinct</title>
+<style>
+:root{--ink:#17203f;--ink2:#47506e;--mute:#7a8299;--line:#e1e7f0;--line2:#c9d3e2;--bg:#f2f6fa;--card:#fff;--brand:#24337f;--sky:#3d9bd6;--soft:#e7ecf8;--ok:#1f7a55;--oks:#e1f2ea;--bad:#b8323a;--wa:#1faa59}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Assistant","Heebo","Segoe UI",system-ui,Arial,sans-serif}
+.hero{background:linear-gradient(125deg,#1c2a6b,#24337f 50%,#2f6fb4);color:#fff;padding:22px 18px 86px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8% 140%,rgba(61,155,214,.55),transparent 50%),radial-gradient(circle at 100% -40%,rgba(255,255,255,.16),transparent 45%);pointer-events:none}
+.wrap{max-width:460px;margin:0 auto;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:54px;height:54px;border-radius:50%;background:#fff;padding:3px}
+.brand b{display:block;font-size:1.25rem;font-family:"Frank Ruhl Libre","David",serif}
+.brand span{font-size:.85rem;opacity:.85}
+.hero h1{font-family:"Frank Ruhl Libre","David",serif;font-size:1.65rem;line-height:1.2;margin:20px 0 6px}
+.hero p{margin:0;opacity:.88;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:-62px 14px 0;box-shadow:0 18px 40px -26px rgba(23,32,63,.55);position:relative;z-index:2}
+@media(min-width:500px){.card{margin:-62px auto 0;max-width:460px}}
+label{display:grid;gap:5px;font-size:.85rem;font-weight:700;color:var(--ink2);margin-bottom:12px}
+input,select{font:inherit;font-size:1rem;color:var(--ink);background:#f7f9fc;border:1.5px solid var(--line2);border-radius:12px;padding:11px 12px;outline:none;width:100%}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 4px var(--soft)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.wa{background:var(--wa);color:#fff;font-size:1.05rem;padding:15px}
+.btn.ghost{background:var(--soft);color:var(--brand)}
+.btn:disabled{opacity:.6;cursor:progress}
+.err{color:var(--bad);font-size:.9rem;min-height:1.3em;margin:10px 0 0}
+.fine{color:var(--mute);font-size:.8rem;margin:14px 0 0;line-height:1.5}
+.hidden{display:none!important}
+h2{font-family:"Frank Ruhl Libre","David",serif;font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:.93rem}
+.methods{display:grid;gap:8px;margin-bottom:14px}
+.method{display:flex;align-items:center;gap:10px;text-align:start;background:#f7f9fc;border:1.5px solid var(--line2);border-radius:12px;padding:11px 13px;font:inherit;cursor:pointer;color:var(--ink)}
+.method.on{border-color:var(--brand);background:var(--soft)}
+.method small{display:block;color:var(--mute);direction:ltr;text-align:right}
+#mfa-code{letter-spacing:.45em;text-align:center;font-size:1.35rem;font-weight:800;direction:ltr}
+.done-ico{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--oks);color:var(--ok);font-size:30px;margin-bottom:10px}
+.code{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;word-break:break-all;background:#f7f9fc;border:1px dashed var(--line2);border-radius:10px;padding:10px;color:var(--ink2);max-height:84px;overflow:auto;margin:12px 0}
+.row{display:grid;gap:8px}
+.link{background:none;border:0;color:var(--brand);font:inherit;font-weight:700;cursor:pointer;padding:6px 0;margin-top:6px}
+.timer{display:inline-block;background:var(--soft);color:var(--brand);border-radius:99px;padding:2px 10px;font-size:.8rem;font-weight:700}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="brand"><img src="logo.png" alt=""><div><b>עציוניק</b><span>ישיבת הר עציון לצעירים</span></div></div>
+  <h1>חיבור המשוב שלך ל-Instinct</h1>
+  <p>נכנסים פעם אחת עם הפרטים של משוב, ושולחים ל-Instinct קוד חיבור. משם אפשר לשאול על ציונים, מערכת ושיעורי בית ישר בוואטסאפ.</p>
+</div></div>
+
+<main class="card">
+  <!-- step 1: Mashov login -->
+  <form id="login">
+    <label>שם משתמש / תעודת זהות<input name="username" autocomplete="username" required inputmode="numeric"></label>
+    <label>סיסמה של משוב<input name="password" type="password" autocomplete="current-password" required></label>
+    <label>שנת לימודים<select name="year" id="year"></select></label>
+    <button class="btn primary" id="go">כניסה</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="fine">הסיסמה נשלחת רק למשוב, דרך השרת של עציוניק, ולא נשמרת בשום מקום. גם Instinct לא רואה אותה: הוא מקבל רק קוד חיבור שתקף ל-3 שעות.</p>
+  </form>
+
+  <!-- step 2: two-step verification -->
+  <section id="mfa" class="hidden">
+    <h2>אימות דו-שלבי</h2>
+    <p class="sub">משוב מבקש קוד חד-פעמי. בחרו איך לקבל אותו.</p>
+    <div class="methods" id="methods"></div>
+    <label>קוד אימות<input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="······"></label>
+    <button class="btn primary" id="verify">אימות</button>
+    <p class="err" id="mfa-err" role="alert"></p>
+    <button class="link" id="back">→ חזרה</button>
+  </section>
+
+  <!-- step 3: the connection code -->
+  <section id="done" class="hidden">
+    <div class="done-ico">✓</div>
+    <h2 id="hello">התחברת!</h2>
+    <p class="sub">עכשיו שולחים את קוד החיבור ל-Instinct. הקוד תקף <span class="timer" id="left">3 שעות</span>.</p>
+    <div class="row">
+      <a class="btn wa" id="wa" target="_blank" rel="noopener">שליחה ל-Instinct בוואטסאפ</a>
+      <button class="btn ghost" id="copy">העתקת הקוד</button>
+    </div>
+    <div class="code" id="code"></div>
+    <p class="fine">מי שמחזיק בקוד יכול לראות את הנתונים שלך במשוב עד שהוא פג, אז שולחים אותו רק ל-Instinct שלך. אחרי 3 שעות נכנסים כאן שוב.</p>
+  </section>
+</main>
+
+<script>
+'use strict';
+const API = 'https://etzionik-ai.rb077858.workers.dev/v1/mashov';
+const INSTINCT_WA = '16508702892';
+const $ = (s) => document.querySelector(s);
+const show = (id) => ['login', 'mfa', 'done'].forEach((x) => $('#' + x).classList.toggle('hidden', x !== id));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ERR = {
+  login_failed: 'שם המשתמש או הסיסמה שגויים.', rate_limited: 'יותר מדי ניסיונות. נסו שוב בעוד כמה דקות.',
+  upstream_error: 'שרת משוב לא הגיב. נסו שוב מאוחר יותר.', mfa_failed: 'הקוד שגוי או שפג תוקפו.',
+  mfa_send_failed: 'משוב לא הצליח לשלוח קוד בדרך הזאת. נסו דרך אחרת.', session_expired: 'תוקף האימות פג. התחילו מחדש.',
+  bad_request: 'חסרים פרטים.', not_configured: 'השרת עדיין לא מוגדר.',
+};
+let pendingYear = null, mfa = null;
+
+// School year: 2027 = תשפ"ז, from August.
+(function years() {
+  const now = new Date(), cur = now.getMonth() >= 7 ? now.getFullYear() + 1 : now.getFullYear();
+  const heb = { 2025: 'תשפ"ה', 2026: 'תשפ"ו', 2027: 'תשפ"ז', 2028: 'תשפ"ח', 2029: 'תשפ"ט' };
+  $('#year').innerHTML = [cur, cur - 1].map((y) => `<option value="${y}">${heb[y] ? heb[y] + ' (' + y + ')' : y}</option>`).join('');
+})();
+
+async function post(route, body) {
+  let r;
+  try { r = await fetch(`${API}/${route}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+  catch { throw new Error('אין חיבור לאינטרנט.'); }
+  let j = null;
+  try { j = await r.json(); } catch { /* not JSON */ }
+  if (r.status === 202 && j && j.mfa_required) return { mfa: j.data || {} };
+  if (!r.ok || !j || j.ok === false) {
+    let code = j?.error?.code || '';
+    if (route === 'login' && code === 'upstream_error' && /login failed \(status 4/i.test(j?.error?.message || '')) code = 'login_failed';
+    throw new Error(ERR[code] || j?.error?.message || `שגיאה ${r.status}`);
+  }
+  return j.data;
+}
+
+function finish(d) {
+  const expires = Date.now() + (d.expires_in || 10800) * 1000;
+  const name = d.user?.name || '';
+  const payload = { t: d.token, e: expires, n: name, y: pendingYear };
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const code = 'ETZ1.' + b64;
+  $('#hello').textContent = name ? `התחברת, ${name.split(/\s+/)[0]}!` : 'התחברת!';
+  $('#code').textContent = code;
+  $('#wa').href = `https://wa.me/${INSTINCT_WA}?text=${encodeURIComponent('זה קוד החיבור שלי לעציוניק (משוב):\n' + code)}`;
+  $('#copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(code); } catch { const t = document.createElement('textarea'); t.value = code; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+    $('#copy').textContent = 'הועתק ✓'; setTimeout(() => { $('#copy').textContent = 'העתקת הקוד'; }, 1500);
+  };
+  const tick = () => { const m = Math.max(0, Math.round((expires - Date.now()) / 60000)); $('#left').textContent = m >= 60 ? `עוד ${Math.floor(m / 60)} שע׳ ו-${m % 60} דק׳` : `עוד ${m} דק׳`; };
+  tick(); setInterval(tick, 30000);
+  show('done');
+}
+
+$('#login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target, btn = $('#go');
+  btn.disabled = true; btn.textContent = 'מתחבר…'; $('#err').textContent = '';
+  pendingYear = Number(f.year.value);
+  try {
+    const d = await post('login', { username: f.username.value.trim(), password: f.password.value, year: pendingYear });
+    f.password.value = '';
+    if (d.mfa) startMfa(d.mfa); else finish(d);
+  } catch (err) { $('#err').textContent = err.message; }
+  finally { btn.disabled = false; btn.textContent = 'כניסה'; }
+});
+
+// Mashov's challenge description isn't documented; look for anything naming a delivery method.
+function methodsOf(up) {
+  const found = new Map();
+  const add = (v, hint) => { v = String(v || '').trim(); if (v && v.length <= 40 && !found.has(v)) found.set(v, String(hint || '')); };
+  const walk = (x, depth) => {
+    if (depth > 4 || x == null) return;
+    if (Array.isArray(x)) { for (const it of x) { if (typeof it === 'string') add(it); else if (it && typeof it === 'object') { const v = it.method ?? it.type ?? it.channel ?? it.name ?? it.id; if (typeof v === 'string') add(v, it.destination ?? it.target ?? it.mask ?? it.display ?? it.phone ?? it.email ?? ''); else walk(it, depth + 1); } } return; }
+    if (typeof x === 'object') for (const [k, v] of Object.entries(x)) { if (typeof v === 'string' && /sms|phone|mail/i.test(k) && /[*•x\d@]/i.test(v)) add(k, v); else walk(v, depth + 1); }
+  };
+  walk(up, 0);
+  const list = [...found].map(([value, hint]) => ({ value, hint })).filter((m) => /sms|phone|mail|voice|call|app|otp/i.test(m.value));
+  return list.length ? list : [{ value: 'sms', hint: '' }, { value: 'email', hint: '' }];
+}
+const label = (v) => /sms|phone|mobile/i.test(v) ? '📱 הודעת SMS' : /mail/i.test(v) ? '✉️ אימייל' : /voice|call/i.test(v) ? '📞 שיחה קולית' : v;
+
+function startMfa(m) {
+  mfa = m;
+  const list = methodsOf(m.upstream);
+  $('#methods').innerHTML = list.map((x) => `<button type="button" class="method" data-m="${esc(x.value)}"><span><b>${esc(label(x.value))}</b>${x.hint ? `<small>${esc(x.hint)}</small>` : ''}</span></button>`).join('');
+  $('#methods').querySelectorAll('.method').forEach((b) => b.onclick = () => send(b));
+  $('#mfa-err').textContent = '';
+  show('mfa');
+}
+async function send(b) {
+  document.querySelectorAll('.method').forEach((x) => x.classList.toggle('on', x === b));
+  b.disabled = true; $('#mfa-err').textContent = '';
+  try { await post('login/mfa/send', { mfa_token: mfa.mfa_token, method: b.dataset.m }); $('#mfa-err').style.color = 'var(--ok)'; $('#mfa-err').textContent = 'הקוד נשלח.'; $('#mfa-code').focus(); }
+  catch (e) { $('#mfa-err').style.color = ''; $('#mfa-err').textContent = e.message; }
+  finally { b.disabled = false; }
+}
+$('#verify').onclick = async () => {
+  const code = $('#mfa-code').value.replace(/\s/g, '');
+  if (!code) return;
+  const btn = $('#verify'); btn.disabled = true; $('#mfa-err').style.color = ''; $('#mfa-err').textContent = '';
+  try { finish(await post('login/mfa/verify', { mfa_token: mfa.mfa_token, code })); }
+  catch (e) { $('#mfa-err').textContent = e.message; }
+  finally { btn.disabled = false; }
+};
+$('#back').onclick = () => { mfa = null; show('login'); };
+</script>
+</body>
+</html>
