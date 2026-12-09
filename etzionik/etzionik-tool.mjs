@@ -37,7 +37,8 @@ function readSession() {
   const p = sessionPath();
   if (!existsSync(p)) die('not_connected', 'No saved connection. Log in as the guide says (vault login, or the login page by hand).', 2);
   const s = JSON.parse(readFileSync(p, 'utf8'));
-  if (!s.token || !s.expires || s.expires < Date.now() + 30_000) die('session_expired', 'The 3-hour Mashov session ended. Log in again as the guide says.', 2);
+  // A renewable token ("renew") keeps working past 3 hours: the server renews it, so only it can say no.
+  if (!s.token || (!s.renew && (!s.expires || s.expires < Date.now() + 30_000))) die('session_expired', 'The 3-hour Mashov session ended. Log in again as the guide says.', 2);
   return s;
 }
 function decodeCode(code) {
@@ -46,7 +47,7 @@ function decodeCode(code) {
   let d;
   try { d = JSON.parse(Buffer.from(m[1], 'base64url').toString('utf8')); } catch { die('bad_code', 'The code is cut or damaged. Ask for it again.'); }
   if (!d.t || !d.e) die('bad_code', 'The code is incomplete.');
-  return { token: d.t, expires: Number(d.e), name: d.n || '', year: d.y || null };
+  return { token: d.t, expires: Number(d.e), name: d.n || '', year: d.y || null, renew: !!d.r };
 }
 
 // ---------- HTTP ----------
@@ -56,9 +57,11 @@ async function api(route, query = '') {
   try { r = await fetch(`${API}/${route}${query}`, { headers: { Authorization: `Bearer ${s.token}`, Accept: 'application/json' } }); }
   catch (e) { die('network', `Could not reach the Etzionik server: ${e.message}`); }
   const fresh = r.headers.get('x-session-token');
-  if (fresh && fresh !== s.token) { s.token = fresh; writeFileSync(sessionPath(), JSON.stringify(s)); }
+  if (fresh && fresh !== s.token) { s.token = fresh; s.expires = Date.now() + 3 * 3600e3; writeFileSync(sessionPath(), JSON.stringify(s)); }
   let j = null;
   try { j = await r.json(); } catch { /* not JSON */ }
+  if (r.status === 401 && j?.error?.code === 'password_change_required') die('password_change_required', 'Mashov wants the student to change their password on the Mashov site first. Then update the saved login.', 2);
+  if (r.status === 401 && j?.error?.code === 'device_renewal_failed') die('session_expired', 'Mashov refused to renew the session. Log in again as the guide says.', 2);
   if (r.status === 401 && j?.error?.code === 'session_expired') {
     // Mashov reports some refused sections as 401 too; check whether the session itself still works.
     if (route !== 'timetable') {
@@ -181,11 +184,11 @@ const commands = {
     writeFileSync(sessionPath(), JSON.stringify({ ...s, saved: Date.now() }), { mode: 0o600 });
     const check = await fetch(`${API}/timetable`, { headers: { Authorization: `Bearer ${s.token}` } }).catch(() => null);
     if (!check?.ok) { unlinkSync(sessionPath()); die('session_expired', 'Mashov did not accept this code. Ask the student to log in again.', 2); }
-    out({ ok: true, name: s.name, minutesLeft: Math.round((s.expires - Date.now()) / 60000) });
+    out({ ok: true, name: s.name, renews: s.renew, minutesLeft: s.renew ? null : Math.round((s.expires - Date.now()) / 60000) });
   },
   async status() {
     const s = readSession();
-    out({ ok: true, name: s.name, year: s.year, minutesLeft: Math.round((s.expires - Date.now()) / 60000) });
+    out({ ok: true, name: s.name, year: s.year, renews: s.renew, minutesLeft: s.renew ? null : Math.round((s.expires - Date.now()) / 60000) });
   },
   async forget() { const p = sessionPath(); if (existsSync(p)) unlinkSync(p); out({ ok: true, forgotten: true }); },
 
